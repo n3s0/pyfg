@@ -45,7 +45,7 @@ class FortiOS(object):
             * **timeout** (int) -- Time in seconds to wait for the device to respond.
 
         """
-        self.host = host
+        self.host = hostname
         self.vdom = vdom
         self.original_config = None
         self.running_config = FortiConfig('running', vdom=vdom)
@@ -99,7 +99,7 @@ class FortiOS(object):
 
         err_msg = 'Something happened when executing some commands on device'
 
-        output = self.ssh.send_command(command)
+        output = self.ssh.send_command(command, read_timeout=300, max_loops=2000)
 
         regex = re.compile('Command fail')
         if len(regex.findall(output)) > 0:
